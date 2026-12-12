@@ -1,0 +1,21 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Local IDE, agent & presentation scratch files
+.vscode/
+.idea/
+.claude/
+.build-ppt/
+ppt-output/
+scratch/
+*.xlsx
+*.pptx
+*.log
+.DS_Store
+Thumbs.db

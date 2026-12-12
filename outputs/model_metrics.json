@@ -1,0 +1,249 @@
+{
+  "best_algorithm": "Hist Gradient Boosting",
+  "selection_criterion": "Macro F1",
+  "trained_at": "2026-09-09T10:50:24",
+  "results_per_algorithm": {
+    "Logistic Regression": {
+      "accuracy": 0.8078,
+      "balanced_accuracy": 0.8438871349454861,
+      "precision_macro": 0.707358657403121,
+      "recall_macro": 0.8438871349454861,
+      "f1_macro": 0.7506863311046947,
+      "recall_per_class": {
+        "High": 0.8761354252683733,
+        "Low": 0.8790896159317212,
+        "Moderate": 0.7764363636363636
+      },
+      "confusion_matrix": [
+        [
+          2122,
+          0,
+          300
+        ],
+        [
+          0,
+          618,
+          85
+        ],
+        [
+          864,
+          673,
+          5338
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.71      0.88      0.78      2422\n         Low       0.48      0.88      0.62       703\n    Moderate       0.93      0.78      0.85      6875\n\n    accuracy                           0.81     10000\n   macro avg       0.71      0.84      0.75     10000\nweighted avg       0.85      0.81      0.82     10000\n"
+    },
+    "Gaussian Naive Bayes": {
+      "accuracy": 0.4953,
+      "balanced_accuracy": 0.573267210633563,
+      "precision_macro": 0.5110023056917244,
+      "recall_macro": 0.573267210633563,
+      "f1_macro": 0.457287400232826,
+      "recall_per_class": {
+        "High": 0.49009083402146986,
+        "Low": 0.7596017069701281,
+        "Moderate": 0.4701090909090909
+      },
+      "confusion_matrix": [
+        [
+          1187,
+          243,
+          992
+        ],
+        [
+          9,
+          534,
+          160
+        ],
+        [
+          615,
+          3028,
+          3232
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.66      0.49      0.56      2422\n         Low       0.14      0.76      0.24       703\n    Moderate       0.74      0.47      0.57      6875\n\n    accuracy                           0.50     10000\n   macro avg       0.51      0.57      0.46     10000\nweighted avg       0.68      0.50      0.55     10000\n"
+    },
+    "K-Nearest Neighbors": {
+      "accuracy": 0.4132,
+      "balanced_accuracy": 0.6647860944204115,
+      "precision_macro": 0.4879795106001629,
+      "recall_macro": 0.6647860944204115,
+      "f1_macro": 0.407423048864125,
+      "recall_per_class": {
+        "High": 0.8282411230388109,
+        "Low": 0.9544807965860598,
+        "Moderate": 0.21163636363636365
+      },
+      "confusion_matrix": [
+        [
+          2006,
+          141,
+          275
+        ],
+        [
+          6,
+          671,
+          26
+        ],
+        [
+          2308,
+          3112,
+          1455
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.46      0.83      0.60      2422\n         Low       0.17      0.95      0.29       703\n    Moderate       0.83      0.21      0.34      6875\n\n    accuracy                           0.41     10000\n   macro avg       0.49      0.66      0.41     10000\nweighted avg       0.69      0.41      0.40     10000\n"
+    },
+    "Decision Tree": {
+      "accuracy": 0.6864,
+      "balanced_accuracy": 0.6546503298196635,
+      "precision_macro": 0.5740358370094821,
+      "recall_macro": 0.6546503298196635,
+      "f1_macro": 0.5963818275037888,
+      "recall_per_class": {
+        "High": 0.6094137076796037,
+        "Low": 0.635846372688478,
+        "Moderate": 0.718690909090909
+      },
+      "confusion_matrix": [
+        [
+          1476,
+          17,
+          929
+        ],
+        [
+          2,
+          447,
+          254
+        ],
+        [
+          1012,
+          922,
+          4941
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.59      0.61      0.60      2422\n         Low       0.32      0.64      0.43       703\n    Moderate       0.81      0.72      0.76      6875\n\n    accuracy                           0.69     10000\n   macro avg       0.57      0.65      0.60     10000\nweighted avg       0.72      0.69      0.70     10000\n"
+    },
+    "Random Forest": {
+      "accuracy": 0.8384,
+      "balanced_accuracy": 0.6327290035743944,
+      "precision_macro": 0.8854550848410211,
+      "recall_macro": 0.6327290035743944,
+      "f1_macro": 0.6968466338764955,
+      "recall_per_class": {
+        "High": 0.6081750619322873,
+        "Low": 0.31721194879089615,
+        "Moderate": 0.9728
+      },
+      "confusion_matrix": [
+        [
+          1473,
+          0,
+          949
+        ],
+        [
+          0,
+          223,
+          480
+        ],
+        [
+          172,
+          15,
+          6688
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.90      0.61      0.72      2422\n         Low       0.94      0.32      0.47       703\n    Moderate       0.82      0.97      0.89      6875\n\n    accuracy                           0.84     10000\n   macro avg       0.89      0.63      0.70     10000\nweighted avg       0.85      0.84      0.82     10000\n"
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": 0.9123,
+      "balanced_accuracy": 0.7995422596342584,
+      "precision_macro": 0.9323819559590589,
+      "recall_macro": 0.7995422596342584,
+      "f1_macro": 0.850865857844738,
+      "recall_per_class": {
+        "High": 0.814616019818332,
+        "Low": 0.6059743954480796,
+        "Moderate": 0.9780363636363636
+      },
+      "confusion_matrix": [
+        [
+          1973,
+          0,
+          449
+        ],
+        [
+          0,
+          426,
+          277
+        ],
+        [
+          132,
+          19,
+          6724
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.94      0.81      0.87      2422\n         Low       0.96      0.61      0.74       703\n    Moderate       0.90      0.98      0.94      6875\n\n    accuracy                           0.91     10000\n   macro avg       0.93      0.80      0.85     10000\nweighted avg       0.91      0.91      0.91     10000\n"
+    }
+  },
+  "smote_experiment": {
+    "dengan_smote": {
+      "accuracy": 0.9123,
+      "balanced_accuracy": 0.7995422596342584,
+      "precision_macro": 0.9323819559590589,
+      "recall_macro": 0.7995422596342584,
+      "f1_macro": 0.850865857844738,
+      "recall_per_class": {
+        "High": 0.814616019818332,
+        "Low": 0.6059743954480796,
+        "Moderate": 0.9780363636363636
+      },
+      "confusion_matrix": [
+        [
+          1973,
+          0,
+          449
+        ],
+        [
+          0,
+          426,
+          277
+        ],
+        [
+          132,
+          19,
+          6724
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.94      0.81      0.87      2422\n         Low       0.96      0.61      0.74       703\n    Moderate       0.90      0.98      0.94      6875\n\n    accuracy                           0.91     10000\n   macro avg       0.93      0.80      0.85     10000\nweighted avg       0.91      0.91      0.91     10000\n"
+    },
+    "tanpa_smote": {
+      "accuracy": 0.9126,
+      "balanced_accuracy": 0.7996967015826767,
+      "precision_macro": 0.9339541660949431,
+      "recall_macro": 0.7996967015826767,
+      "f1_macro": 0.8518602783561212,
+      "recall_per_class": {
+        "High": 0.8067712634186622,
+        "Low": 0.6116642958748222,
+        "Moderate": 0.9806545454545454
+      },
+      "confusion_matrix": [
+        [
+          1954,
+          0,
+          468
+        ],
+        [
+          0,
+          430,
+          273
+        ],
+        [
+          113,
+          20,
+          6742
+        ]
+      ],
+      "report": "              precision    recall  f1-score   support\n\n        High       0.95      0.81      0.87      2422\n         Low       0.96      0.61      0.75       703\n    Moderate       0.90      0.98      0.94      6875\n\n    accuracy                           0.91     10000\n   macro avg       0.93      0.80      0.85     10000\nweighted avg       0.92      0.91      0.91     10000\n"
+    }
+  }
+}

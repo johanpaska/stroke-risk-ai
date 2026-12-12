@@ -1,0 +1,251 @@
+==============================================================================
+LAPORAN EDA — DATASET STROKE RISK PREDICTION
+Dibuat: 2026-09-09 10:45:47
+Sumber: stroke_risk_prediction_dataset.csv
+==============================================================================
+
+==============================================================================
+1. INFORMASI UMUM DATASET
+==============================================================================
+Jumlah baris  : 50,000
+Jumlah kolom  : 40
+Ukuran memori : 20.9 MB
+
+Tipe data per kolom:
+  - Patient_ID                          int64     
+  - Age                                 float64     (missing: 219)
+  - Gender                              str       
+  - Country                             str       
+  - Height_cm                           float64     (missing: 1525)
+  - Weight_kg                           float64     (missing: 1523)
+  - BMI                                 float64   
+  - Blood_Pressure_Systolic             int64     
+  - Blood_Pressure_Diastolic            int64     
+  - Heart_Rate                          int64     
+  - Blood_Glucose                       float64     (missing: 960)
+  - HbA1c                               float64     (missing: 1006)
+  - Total_Cholesterol                   float64     (missing: 1004)
+  - HDL                                 float64     (missing: 1021)
+  - LDL                                 float64     (missing: 1050)
+  - Triglycerides                       float64     (missing: 1032)
+  - Smoking_Status                      str       
+  - Alcohol_Consumption                 str       
+  - Physical_Activity_Level             str       
+  - Sleep_Hours                         float64     (missing: 1026)
+  - Stress_Level                        str       
+  - Diet_Quality                        str       
+  - Family_History_Stroke               str       
+  - Family_History_Heart_Disease        str       
+  - Diabetes                            str       
+  - Hypertension                        str       
+  - Heart_Disease                       str       
+  - Previous_TIA                        str       
+  - Atrial_Fibrillation                 str       
+  - Chronic_Kidney_Disease              str       
+  - Medication_Adherence                str         (missing: 1051)
+  - Exercise_Hours_Per_Week             float64     (missing: 1054)
+  - Daily_Walking_Minutes               float64     (missing: 1051)
+  - Work_Type                           str       
+  - Residence_Type                      str       
+  - Air_Pollution_Exposure              str       
+  - Stroke_Risk_Score                   int64     
+  - AI_Health_Recommendation            str       
+  - Doctor_Consultation_Needed          str       
+  - Stroke_Risk                         str       
+
+==============================================================================
+2. ANALISIS TARGET (Stroke_Risk) & IMBALANCED DATA
+==============================================================================
+Distribusi kelas target:
+  - Low       :   3,513 baris  (  7.03%)
+  - Moderate  :  34,375 baris  ( 68.75%)
+  - High      :  12,112 baris  ( 24.22%)
+
+Rasio kelas mayoritas : minoritas = 34375 : 3513 = 9.79 : 1
+
+KESIMPULAN: Data TIDAK SEIMBANG (imbalanced).
+  - Kelas 'Moderate' mendominasi (68.75%), kelas 'Low' hanya 7.03%.
+  - Implikasi untuk modeling: model yang dilatih tanpa penanganan
+    cenderung bias memprediksi 'Moderate' dan mengabaikan kelas
+    minoritas. Akurasi tinggi bisa menyesatkan (paradox akurasi).
+  - Solusi: SMOTE (Synthetic Minority Over-sampling Technique)
+    pada data training + evaluasi memakai balanced accuracy /
+    macro F1 (bukan hanya accuracy).
+
+==============================================================================
+3. KUALITAS DATA (missing, duplikat, inkonsistensi, outlier)
+==============================================================================
+--- 3a. MISSING VALUES ---
+  Kolom dengan missing values : 13 dari 40 kolom
+  Total sel hilang            : 13,522 dari 2,000,000 sel (0.68%)
+
+  Rincian per kolom:
+    - Height_cm                       1,525  ( 3.05%)
+    - Weight_kg                       1,523  ( 3.05%)
+    - Exercise_Hours_Per_Week         1,054  ( 2.11%)
+    - Medication_Adherence            1,051  ( 2.10%)
+    - Daily_Walking_Minutes           1,051  ( 2.10%)
+    - LDL                             1,050  ( 2.10%)
+    - Triglycerides                   1,032  ( 2.06%)
+    - Sleep_Hours                     1,026  ( 2.05%)
+    - HDL                             1,021  ( 2.04%)
+    - HbA1c                           1,006  ( 2.01%)
+    - Total_Cholesterol               1,004  ( 2.01%)
+    - Blood_Glucose                     960  ( 1.92%)
+    - Age                               219  ( 0.44%)
+
+  Penanganan yang dipakai:
+    * Numerik    -> imputasi MEDIAN (tahan outlier).
+    * Kategorikal-> imputasi MODA (nilai terbanyak).
+    * Persentase kecil (<5%) -> aman diimputasi; tidak ada kolom
+      yang perlu di-drop.
+
+--- 3b. DUPLIKAT ---
+  Baris duplikat penuh : 0 (0.00%)
+  Patient_ID ganda     : 0 (0.00%)
+  KESIMPULAN: Tidak ada duplikat — data bersih, tidak perlu tindakan.
+
+--- 3c. INKONSISTENSI KATEGORI ---
+  Nilai unik tiap kolom kategorikal (cek typo / kapitalisasi / label ganda):
+    OK Gender                         ['Male', 'Female', 'Other']
+    OK Country                        ['China', 'United Kingdom', 'Germany', 'Brazil', 'United States', 'Singapore', '...']
+    OK Work_Type                      ['Retired', 'Student', 'Private', 'Government', 'Self-Employed']
+    OK Residence_Type                 ['Urban', 'Rural']
+    OK Smoking_Status                 ['Former', 'Current', 'Never']
+    OK Alcohol_Consumption            ['Occasionally', 'Never', 'Frequently']
+    OK Physical_Activity_Level        ['Moderate', 'High', 'Low']
+    OK Stress_Level                   ['High', 'Low', 'Moderate']
+    OK Diet_Quality                   ['Healthy', 'Poor', 'Average']
+    OK Medication_Adherence           ['Excellent', 'Average', 'Poor']
+    OK Air_Pollution_Exposure         ['High', 'Medium', 'Low']
+    OK Family_History_Stroke          ['No', 'Yes']
+    OK Family_History_Heart_Disease   ['No', 'Yes']
+    OK Diabetes                       ['No', 'Yes']
+    OK Hypertension                   ['No', 'Yes']
+    OK Heart_Disease                  ['No', 'Yes']
+    OK Previous_TIA                   ['No', 'Yes']
+    OK Atrial_Fibrillation            ['No', 'Yes']
+    OK Chronic_Kidney_Disease         ['No', 'Yes']
+
+  Konsistensi BMI vs Height/Weight: 0 baris tidak konsisten (selisih > 2) dari 46,994 baris terbanding (0.00%)
+  Rata-rata selisih absolut: 0.025 (BMI konsisten dengan tinggi & berat badan)
+  KESIMPULAN: Tidak ada inkonsistensi kategori maupun nilai — 0%.
+
+--- 3d. OUTLIER (metode IQR: di luar Q1-1.5*IQR .. Q3+1.5*IQR) ---
+    - Age                          min=   18.0  max=   90.0  outlier=   0 ( 0.00%)
+    - Height_cm                    min=  145.0  max=  195.0  outlier=   0 ( 0.00%)
+    - Weight_kg                    min=   45.0  max=  130.0  outlier=   0 ( 0.00%)
+    - BMI                          min=   11.9  max=   61.5  outlier=  24 ( 0.05%) [!]
+    - Blood_Pressure_Systolic      min=  100.0  max=  170.0  outlier=   0 ( 0.00%)
+    - Blood_Pressure_Diastolic     min=   60.0  max=  110.0  outlier=   0 ( 0.00%)
+    - Heart_Rate                   min=   55.0  max=  110.0  outlier=   0 ( 0.00%)
+    - Blood_Glucose                min=   70.0  max=  220.0  outlier=   0 ( 0.00%)
+    - HbA1c                        min=    4.5  max=   10.5  outlier=   0 ( 0.00%)
+    - Total_Cholesterol            min=  130.0  max=  320.0  outlier=   0 ( 0.00%)
+    - HDL                          min=   25.0  max=   90.0  outlier=   0 ( 0.00%)
+    - LDL                          min=   60.0  max=  220.0  outlier=   0 ( 0.00%)
+    - Triglycerides                min=   60.0  max=  350.0  outlier=   0 ( 0.00%)
+    - Sleep_Hours                  min=    4.0  max=   10.0  outlier=   0 ( 0.00%)
+    - Exercise_Hours_Per_Week      min=    0.0  max=   10.0  outlier=   0 ( 0.00%)
+    - Daily_Walking_Minutes        min=    0.0  max=  120.0  outlier=   0 ( 0.00%)
+    - Stroke_Risk_Score            min=    2.0  max=  100.0  outlier= 298 ( 0.60%) [!]
+
+  Total sel outlier: 322 dari 850,000 (0.038%)
+  KESIMPULAN: Hampir tidak ada outlier (hanya BMI 0.05%); semua rentang
+  nilai masih masuk akal secara medis -> outlier TIDAK dibuang/di-clip,
+
+==============================================================================
+4. KORELASI FITUR TERHADAP TARGET
+==============================================================================
+Korelasi Pearson fitur NUMERIK terhadap target (Low=0, Moderate=1, High=2):
+    - Age                          +0.299
+    - Blood_Pressure_Systolic      +0.255
+    - Blood_Glucose                +0.228
+    - HbA1c                        +0.178
+    - Total_Cholesterol            +0.153
+    - Blood_Pressure_Diastolic     +0.150
+    - LDL                          +0.149
+    - Triglycerides                +0.110
+    - BMI                          +0.098
+    - Weight_kg                    +0.094
+    - Heart_Rate                   -0.001
+    - Exercise_Hours_Per_Week      -0.035
+    - Height_cm                    -0.039
+    - Daily_Walking_Minutes        -0.045
+    - Sleep_Hours                  -0.067
+    - HDL                          -0.071
+
+  Fitur berkorelasi TERKUAT:
+    * Age                  r = +0.299
+    * Blood_Pressure_Systolic r = +0.255
+    * Blood_Glucose        r = +0.228
+    * HbA1c                r = +0.178
+    * Total_Cholesterol    r = +0.153
+
+  Interpretasi:
+    * AGE (r≈+0.30): pendorong risiko terkuat — bertambah usia ->
+      risiko kelas naik. Konsisten dengan literatur medis stroke.
+    * Blood_Pressure_Systolic / Glukosa / HbA1c / kolesterol (positif):
+      tekanan darah dan metabolisme glukosa-lemak memperbesar risiko.
+    * HDL (r≈-0.07) negatif: kolesterol 'baik' bersifat protektif.
+    * Sleep_Hours, Exercise, Walking ≈ 0: sinyal lemah di dataset ini.
+
+==============================================================================
+4b. PENGARUH FITUR KATEGORIKAL TERHADAP RATA-RATA RISIKO
+==============================================================================
+Rata-rata risiko ordinal (0=Low, 1=Moderate, 2=High) per kategori,
+diurutkan dari selisih (spread) terbesar antar kategorinya:
+
+    - Previous_TIA                   spread=0.465   No=1.149 | Yes=1.614
+    - Atrial_Fibrillation            spread=0.335   No=1.152 | Yes=1.487
+    - Hypertension                   spread=0.195   No=1.124 | Yes=1.319
+    - Diabetes                       spread=0.191   No=1.143 | Yes=1.334
+    - Smoking_Status                 spread=0.190   Current=1.257 | Former=1.194 | Never=1.066
+    - Medication_Adherence           spread=0.172   Average=1.113 | Excellent=1.118 | Poor=1.286
+    - Alcohol_Consumption            spread=0.170   Frequently=1.282 | Never=1.112 | Occasionally=1.122
+    - Diet_Quality                   spread=0.164   Average=1.121 | Healthy=1.115 | Poor=1.280
+    - Stress_Level                   spread=0.160   High=1.276 | Low=1.116 | Moderate=1.122
+    - Physical_Activity_Level        spread=0.157   High=1.119 | Low=1.276 | Moderate=1.119
+    - Heart_Disease                  spread=0.156   No=1.153 | Yes=1.309
+    - Family_History_Stroke          spread=0.152   No=1.149 | Yes=1.301
+    - Chronic_Kidney_Disease         spread=0.145   No=1.160 | Yes=1.306
+    - Family_History_Heart_Disease   spread=0.099   No=1.152 | Yes=1.251
+    - Air_Pollution_Exposure         spread=0.086   High=1.230 | Low=1.144 | Medium=1.143
+    - Residence_Type                 spread=0.063   Rural=1.140 | Urban=1.204
+    - Country                        spread=0.041   Australia=1.169 | Bangladesh=1.181 | Brazil=1.162 | Canada=1.187 | China=1.175 | France=1.168 | Germany=1.174 | India=1.166 | Indonesia=1.172 | Italy=1.173 | Japan=1.167 | Malaysia=1.176 | Mexico=1.159 | Nigeria=1.161 | Pakistan=1.182 | Russia=1.184 | Saudi Arabia=1.169 | Singapore=1.166 | South Africa=1.146 | South Korea=1.181 | Spain=1.167 | Turkey=1.185 | UAE=1.164 | United Kingdom=1.186 | United States=1.178
+    - Work_Type                      spread=0.021   Government=1.177 | Private=1.180 | Retired=1.159 | Self-Employed=1.172 | Student=1.172
+    - Gender                         spread=0.006   Female=1.169 | Male=1.175 | Other=1.172
+
+  Interpretasi:
+    * Previous_TIA (spread 0.465): prediktor kategorikal TERKUAT —
+      pasien yang pernah TIA/stroke-mini sangat condong ke High.
+    * Atrial_Fibrillation (0.335): fibrilasi atrium menaikkan risiko besar.
+    * Hypertension, Diabetes, Smoking_Status (≈0.19): risiko klasik.
+    * Gender (≈0.006) & Work_Type (≈0.02): TIDAK ada sinyal -> tetap
+      dimasukkan ke model, tapi bisa dijelaskan tidak informatif.
+
+==============================================================================
+5. KEPUTUSAN PRE-PROCESSING & CATATAN DATA LEAKAGE
+==============================================================================
+Kolom yang DI-DROP (bukan fitur prediktif):
+  - Patient_ID               : identifier unik tiap pasien.
+  - Stroke_Risk_Score        : DATA LEAKAGE — skor 0-100 yang secara
+      deterministik menentukan kelas target:
+      Low = score <= 34 | Moderate = 35-64 | High >= 65
+      (verifikasi: 100.00% baris cocok dengan mapping tersebut)
+      Jika dipakai sebagai fitur, akurasi ~100% tapi model 'curang'
+      karena memakai informasi hasil/label itu sendiri.
+  - AI_Health_Recommendation  : teks rekomendasi TURUNAN dari risiko.
+  - Doctor_Consultation_Needed: turunan dari tingkat risiko.
+
+Jumlah fitur final untuk modeling: 16 numerik + 19 kategorikal = 35 fitur
+
+Pipeline preprocessing (dikerjakan di train_model.py):
+  1. Numerik    : SimpleImputer(median) -> StandardScaler
+  2. Kategorikal: SimpleImputer(most_frequent) -> OneHotEncoder
+  3. Split 80/20 stratified by target (random_state=42)
+  4. SMOTE hanya pada data TRAINING (via imblearn Pipeline) agar
+     tidak terjadi kebocoran data sintetis ke data test.
+
+Rekomendasi evaluasi: macro F1 / balanced accuracy + per-class recall
+(fokus recall kelas High — false negative paling berbahaya secara medis).
