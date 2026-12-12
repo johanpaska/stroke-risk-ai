@@ -1,5 +1,6 @@
 # Stroke Risk AI — End-to-End Machine Learning Prediction & Analytics
 
+[![CI](https://github.com/johanpaska/stroke-risk-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/johanpaska/stroke-risk-ai/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-HistGradientBoosting-F7931E?logo=scikitlearn&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)
